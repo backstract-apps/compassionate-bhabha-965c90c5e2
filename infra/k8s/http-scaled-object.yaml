@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: compassionate-bhabha-965c90c5e2-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-b314e9-coll-2d02bca5f7da4e56950327f314962732/ # e.g. /infallible-naveen-... compassionate-bhabha-965c90c5e2/
+  scaleTargetRef:
+    name: compassionate-bhabha-965c90c5e2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: compassionate-bhabha-965c90c5e2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
